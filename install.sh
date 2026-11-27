@@ -62,7 +62,9 @@ if (( autostart_on )); then
   echo ":: autostart enabled ($autostart)"
 fi
 
-if (( nerd_font )); then
+if (( nerd_font )) && fc-list : family 2>/dev/null | grep -i "Nerd Font" >/dev/null; then
+  echo ":: a Nerd Font is already installed"
+elif (( nerd_font )); then
   echo ":: installing JetBrainsMono Nerd Font"
   fonts="$HOME/.local/share/fonts/JetBrainsMonoNerd"
   tmp="$(mktemp -d)"
