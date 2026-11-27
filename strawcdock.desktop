@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=strawcdock
+Comment=Themed application dock
+Exec=sh -c 'exec "$HOME/.local/bin/strawcdock"'
+Icon=view-app-grid-symbolic
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

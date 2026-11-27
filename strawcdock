@@ -1,0 +1,5 @@
+#!/bin/sh
+# Start the dock (or restart it if it's already running).
+QS="${QS:-$(command -v qs || command -v quickshell || echo "$HOME/.local/bin/qs")}"
+"$QS" -c strawcdock kill >/dev/null 2>&1
+exec "$QS" -c strawcdock -d "$@"
