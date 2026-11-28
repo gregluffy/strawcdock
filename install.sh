@@ -58,7 +58,10 @@ mkdir -p "$config_home/strawcdock"
 
 if (( autostart_on )); then
   mkdir -p "$(dirname "$autostart")"
-  install -m644 "$here/strawcdock.desktop" "$autostart"
+  # Absolute path: COSMIC runs autostart entries through
+  # systemd-xdg-autostart-generator, which doesn't expand $HOME in Exec=.
+  sed "s|^Exec=.*|Exec=$bin_dir/strawcdock|" "$here/strawcdock.desktop" > "$autostart"
+  chmod 644 "$autostart"
   echo ":: autostart enabled ($autostart)"
 fi
 
